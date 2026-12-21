@@ -1504,6 +1504,10 @@
   .ddi-item small { color: var(--grey); font-size: 13px; }
   .ddi-item:hover, .ddi-item.is-active { background: rgba(0,212,255,0.1); color: var(--white); }
   .ddi-empty { padding: 14px; font-size: 13px; color: var(--grey); }
+  /* Campo "Nacionalidade": mesmo seletor com busca, em largura total */
+  .nat-btn { width: 100%; min-width: 0; padding: 12px 14px; font-size: 16px; text-align: left; }
+  .nat-btn > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nat-panel { width: 100%; }
 
   .wl-submit {
     width: 100%;
@@ -1607,6 +1611,7 @@
   @media (max-width: 600px) {
     .wl-box { padding: 30px 20px 24px; }
     .ddi-btn { min-width: 98px; padding: 0 10px; }
+    .nat-btn { min-width: 0; padding: 12px 14px; }
     .section-wl-final { padding: 64px 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1922,6 +1927,19 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
           <span class="wl-error" id="wl-erro-telefone" role="alert"></span>
         </div>
 
+        <div class="wl-field" id="wl-nat-field">
+          <label class="wl-label" for="nat-btn">Nacionalidade</label>
+          <button type="button" class="ddi-btn nat-btn" id="nat-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Selecionar nacionalidade">
+            <span class="ddi-flag-slot" id="nat-btn-flag" aria-hidden="true"></span>
+            <span id="nat-btn-label">Brasil</span>
+            <span class="ddi-caret" aria-hidden="true">&#9660;</span>
+          </button>
+          <div class="ddi-panel nat-panel" id="nat-panel">
+            <input class="ddi-search" type="text" id="nat-search" placeholder="Buscar país" autocomplete="off" aria-label="Buscar país">
+            <ul class="ddi-list" id="nat-list" role="listbox" aria-label="Países"></ul>
+          </div>
+        </div>
+
         <div class="wl-field" id="wl-indicou-field">
           <label class="wl-label" for="wl-indicou">Quem indicou você? <span class="wl-optional" id="wl-indicou-optional">(opcional)</span></label>
           <input class="wl-input" type="text" id="wl-indicou" name="referrer" placeholder="Nome de quem indicou" autocomplete="off" maxlength="80">
@@ -2077,8 +2095,8 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
   //  Os textos em português continuam no HTML; o inglês só entra por cima.
   // ══════════════════════════════════════════
   var LANG = 'pt';
-  var EN_TEXT = {"Já temos": "", "na fila de espera": "on the waiting list", "Seja o primeiro a entrar na fila de espera": "Be the first to join the waiting list", "Seja o primeiro da fila": "Be first in line", "Entre na fila de espera": "Join the waiting list", "Entrar na lista": "Join the list", "Entrar": "Join", "Lista de espera · Londres": "Waiting list · London", "Você pode trocar de país, de rotina, de cenário…": "You can change country, routine, scenery…", "mas enquanto não mudar por dentro,": "but until you change from within,", "tudo se repete.": "everything repeats itself.", "A última Imersão Método EVO em Londres foi incrível. A próxima imersão já tem data: 02 a 04 de julho de 2027. Você já pode": "The last Método EVO Immersion in London was incredible. The next immersion already has a date: 2–4 July 2027. You can already", "se inscrever na lista de espera": "join the waiting list", "para receber todas as informações e poder participar.": "to receive all the details and be able to take part.", "Imersão presencial": "In-person immersion", "— Londres, Reino Unido": "— London, United Kingdom", "Próxima data:": "Next date:", "02 a 04 de julho de 2027 (sexta a domingo)": "2–4 July 2027 (Friday to Sunday)", "Quem está na lista": "Everyone on the list", "será o primeiro a saber, antes mesmo de qualquer divulgação": "will be the first to know, before any public announcement", "Entrar na lista de espera": "Join the waiting list", "3 DIAS DE TRANSFORMAÇÃO PESSOAL COM FERRAMENTAS E TÉCNICAS PARA VOCÊ": "3 DAYS OF PERSONAL TRANSFORMATION WITH TOOLS AND TECHNIQUES FOR YOU", "Mudar a sua vida para melhor": "Change your life for the better", "e para sempre!": "and for good!", "Esse evento é": "This event is", "para você": "for you", "que:": "if you:", "Já tentou de tudo para que seus RELACIONAMENTOS dessem certo, mas até hoje não encontrou a resposta.": "Have tried everything to make your RELATIONSHIPS work, but still haven't found the answer.", "Tem vontade de conquistar relacionamentos saudáveis e duradouros.": "Want to build healthy, lasting relationships.", "Precisa gerenciar melhor suas emoções para fazer escolhas de forma assertiva e no tempo certo.": "Need to manage your emotions better, so you can make decisive choices at the right time.", "Quer ressignificar sentimentos, emoções e memórias de eventos passados que não consegue esquecer.": "Want to give new meaning to the feelings, emotions and memories of past events you can't forget.", "Gostaria de desenvolver suas habilidades e potencialidades para obter melhores resultados na vida pessoal e profissional.": "Would like to develop your skills and potential to achieve better results in your personal and professional life.", "Sente-se preso a dores do passado e, por isso, não consegue ser feliz no presente.": "Feel held back by past pain and, because of that, can't be happy in the present.", "Quer ampliar o autoconhecimento e compreender melhor suas emoções e comportamentos.": "Want to deepen your self-awareness and better understand your emotions and behaviour.", "Procura fortalecer sua autoconfiança e ampliar suas competências de liderança.": "Are looking to strengthen your self-confidence and broaden your leadership skills.", "Conteúdo de cada dia": "What we cover each day", "Conheça o que é ministrado nos 3 dias da Imersão": "Find out what is taught over the 3 days of the Immersion", "Primeiro Dia": "Day One", "O que é o Método EVO": "What the Método EVO is", "Descobrindo a essência humana": "Discovering the human essence", "Ativando sua essência": "Activating your essence", "Assumir o controle do cérebro": "Taking control of your brain", "Como fazer escolhas assertivas": "How to make decisive choices", "Descobrir e ativar sua identidade": "Discovering and activating your identity", "Segundo Dia": "Day Two", "Ciclo da Autossabotagem": "The Self-Sabotage Cycle", "A importância do passado, presente e futuro": "The importance of the past, present and future", "Origem do medo": "The origin of fear", "Como identificar e eliminar seus medos": "How to identify and overcome your fears", "Passo a passo para a prosperidade": "A step-by-step path to prosperity", "Identificar motivações temporárias e permanentes": "Identifying temporary and lasting motivations", "Terceiro Dia": "Day Three", "Consequências da Autossabotagem": "The Consequences of Self-Sabotage", "Blindagem da mente": "Shielding your mind", "Ressignificar no presente": "Reframing the present", "Ressignificando o passado": "Reframing the past", "Dias 02, 03 e 04 de julho de 2027. Horários a confirmar e local a definir.": "2, 3 and 4 July 2027. Times to be confirmed and venue to be decided.", "Prazer, eu sou Marcio Micheli": "Pleased to meet you, I'm Marcio Micheli", "Especialista em Inteligência Emocional e Comportamento Humano": "Specialist in Emotional Intelligence and Human Behaviour", "Autor dos livros": "Author of the books", "e do livro que foi o Top 1 mais vendido da Veja em Junho de 2024,": "and of the book that was No. 1 on Veja's bestseller list in June 2024,", "Minha família é o": "My family is my", "meu bem mais precioso": "most precious treasure", "e juntos temos criado memórias extraordinárias. Sou ex-servidor público e, embora tenha exercido essa função com dedicação, descobri verdadeiramente o meu propósito de vida por meio do Coaching e quero compartilhar com você todas as": "and together we have created extraordinary memories. I am a former civil servant and, although I carried out that role with dedication, I truly discovered my purpose in life through coaching, and I want to share with you all the", "infinitas possibilidades": "infinite possibilities", "de realizações que temos nessa vida de sermos felizes com aquilo que somos.": "for achievement that we have in this life of being happy with who we are.", "Venha comigo! Eu quero apresentar para você como": "Come with me! I want to show you how to", "alcançar seus objetivos": "achieve your goals", "mais ousados.": ", even the boldest ones.", "Seja o": "Be the", "primeiro a saber": "first to know", "Entre na lista de espera da próxima Imersão Método EVO em Londres e receba todas as informações antes mesmo de qualquer divulgação.": "Join the waiting list for the next Método EVO Immersion in London and receive all the details before any public announcement.", "Política de privacidade": "Privacy Policy", "Termos de uso": "Terms of Use", "© 2026 IME – Imersão Método EVO · Londres": "© 2026 IME – Método EVO Immersion · London", "Entre na lista de espera e seja o primeiro a saber:": "Join the waiting list and be the first to know:", "Preencha seus dados para receber todas as informações da próxima Imersão em Londres.": "Fill in your details to receive all the information about the next Immersion in London.", "Nome completo *": "Full name *", "E-mail *": "Email *", "Telefone / WhatsApp *": "Mobile / WhatsApp *", "Quem indicou você?": "Who referred you?", "Indicação registrada pelo link que você recebeu.": "Referral recorded from the link you received.", "Não preencha este campo": "Do not fill in this field", "🔒 Ao entrar na lista, você aceita receber comunicações sobre a próxima Imersão Método EVO em Londres. Seus dados estão protegidos — veja nossa": "🔒 By joining the list, you agree to receive communications about the next Método EVO Immersion in London. Your data is protected — see our", "Salvando seus dados...": "Saving your details...", "Conhece alguém que também quer participar? Dá para cadastrar outra pessoa agora.": "Know someone else who'd like to take part? You can register another person now.", "Cadastrar outra pessoa": "Register another person", "Voltar para a página": "Back to the page"};
-  var EN_ATTR = {"title|Imersão Método EVO": "Método EVO Immersion", "title|Ativar/desativar som": "Turn sound on/off", "aria-label|Ativar ou desativar o som do vídeo": "Turn the video sound on or off", "alt|Evento IME": "IME event", "aria-label|Fechar": "Close", "placeholder|Seu nome completo": "Your full name", "placeholder|seu@email.com": "you@email.com", "placeholder|Buscar país ou código": "Search country or code", "aria-label|Buscar país ou código": "Search country or code", "aria-label|Países": "Countries", "placeholder|Nome de quem indicou": "Name of the person who referred you"};
+  var EN_TEXT = {"Já temos": "", "Nacionalidade": "Nationality", "na fila de espera": "on the waiting list", "Seja o primeiro a entrar na fila de espera": "Be the first to join the waiting list", "Seja o primeiro da fila": "Be first in line", "Entre na fila de espera": "Join the waiting list", "Entrar na lista": "Join the list", "Entrar": "Join", "Lista de espera · Londres": "Waiting list · London", "Você pode trocar de país, de rotina, de cenário…": "You can change country, routine, scenery…", "mas enquanto não mudar por dentro,": "but until you change from within,", "tudo se repete.": "everything repeats itself.", "A última Imersão Método EVO em Londres foi incrível. A próxima imersão já tem data: 02 a 04 de julho de 2027. Você já pode": "The last Método EVO Immersion in London was incredible. The next immersion already has a date: 2–4 July 2027. You can already", "se inscrever na lista de espera": "join the waiting list", "para receber todas as informações e poder participar.": "to receive all the details and be able to take part.", "Imersão presencial": "In-person immersion", "— Londres, Reino Unido": "— London, United Kingdom", "Próxima data:": "Next date:", "02 a 04 de julho de 2027 (sexta a domingo)": "2–4 July 2027 (Friday to Sunday)", "Quem está na lista": "Everyone on the list", "será o primeiro a saber, antes mesmo de qualquer divulgação": "will be the first to know, before any public announcement", "Entrar na lista de espera": "Join the waiting list", "3 DIAS DE TRANSFORMAÇÃO PESSOAL COM FERRAMENTAS E TÉCNICAS PARA VOCÊ": "3 DAYS OF PERSONAL TRANSFORMATION WITH TOOLS AND TECHNIQUES FOR YOU", "Mudar a sua vida para melhor": "Change your life for the better", "e para sempre!": "and for good!", "Esse evento é": "This event is", "para você": "for you", "que:": "if you:", "Já tentou de tudo para que seus RELACIONAMENTOS dessem certo, mas até hoje não encontrou a resposta.": "Have tried everything to make your RELATIONSHIPS work, but still haven't found the answer.", "Tem vontade de conquistar relacionamentos saudáveis e duradouros.": "Want to build healthy, lasting relationships.", "Precisa gerenciar melhor suas emoções para fazer escolhas de forma assertiva e no tempo certo.": "Need to manage your emotions better, so you can make decisive choices at the right time.", "Quer ressignificar sentimentos, emoções e memórias de eventos passados que não consegue esquecer.": "Want to give new meaning to the feelings, emotions and memories of past events you can't forget.", "Gostaria de desenvolver suas habilidades e potencialidades para obter melhores resultados na vida pessoal e profissional.": "Would like to develop your skills and potential to achieve better results in your personal and professional life.", "Sente-se preso a dores do passado e, por isso, não consegue ser feliz no presente.": "Feel held back by past pain and, because of that, can't be happy in the present.", "Quer ampliar o autoconhecimento e compreender melhor suas emoções e comportamentos.": "Want to deepen your self-awareness and better understand your emotions and behaviour.", "Procura fortalecer sua autoconfiança e ampliar suas competências de liderança.": "Are looking to strengthen your self-confidence and broaden your leadership skills.", "Conteúdo de cada dia": "What we cover each day", "Conheça o que é ministrado nos 3 dias da Imersão": "Find out what is taught over the 3 days of the Immersion", "Primeiro Dia": "Day One", "O que é o Método EVO": "What the Método EVO is", "Descobrindo a essência humana": "Discovering the human essence", "Ativando sua essência": "Activating your essence", "Assumir o controle do cérebro": "Taking control of your brain", "Como fazer escolhas assertivas": "How to make decisive choices", "Descobrir e ativar sua identidade": "Discovering and activating your identity", "Segundo Dia": "Day Two", "Ciclo da Autossabotagem": "The Self-Sabotage Cycle", "A importância do passado, presente e futuro": "The importance of the past, present and future", "Origem do medo": "The origin of fear", "Como identificar e eliminar seus medos": "How to identify and overcome your fears", "Passo a passo para a prosperidade": "A step-by-step path to prosperity", "Identificar motivações temporárias e permanentes": "Identifying temporary and lasting motivations", "Terceiro Dia": "Day Three", "Consequências da Autossabotagem": "The Consequences of Self-Sabotage", "Blindagem da mente": "Shielding your mind", "Ressignificar no presente": "Reframing the present", "Ressignificando o passado": "Reframing the past", "Dias 02, 03 e 04 de julho de 2027. Horários a confirmar e local a definir.": "2, 3 and 4 July 2027. Times to be confirmed and venue to be decided.", "Prazer, eu sou Marcio Micheli": "Pleased to meet you, I'm Marcio Micheli", "Especialista em Inteligência Emocional e Comportamento Humano": "Specialist in Emotional Intelligence and Human Behaviour", "Autor dos livros": "Author of the books", "e do livro que foi o Top 1 mais vendido da Veja em Junho de 2024,": "and of the book that was No. 1 on Veja's bestseller list in June 2024,", "Minha família é o": "My family is my", "meu bem mais precioso": "most precious treasure", "e juntos temos criado memórias extraordinárias. Sou ex-servidor público e, embora tenha exercido essa função com dedicação, descobri verdadeiramente o meu propósito de vida por meio do Coaching e quero compartilhar com você todas as": "and together we have created extraordinary memories. I am a former civil servant and, although I carried out that role with dedication, I truly discovered my purpose in life through coaching, and I want to share with you all the", "infinitas possibilidades": "infinite possibilities", "de realizações que temos nessa vida de sermos felizes com aquilo que somos.": "for achievement that we have in this life of being happy with who we are.", "Venha comigo! Eu quero apresentar para você como": "Come with me! I want to show you how to", "alcançar seus objetivos": "achieve your goals", "mais ousados.": ", even the boldest ones.", "Seja o": "Be the", "primeiro a saber": "first to know", "Entre na lista de espera da próxima Imersão Método EVO em Londres e receba todas as informações antes mesmo de qualquer divulgação.": "Join the waiting list for the next Método EVO Immersion in London and receive all the details before any public announcement.", "Política de privacidade": "Privacy Policy", "Termos de uso": "Terms of Use", "© 2026 IME – Imersão Método EVO · Londres": "© 2026 IME – Método EVO Immersion · London", "Entre na lista de espera e seja o primeiro a saber:": "Join the waiting list and be the first to know:", "Preencha seus dados para receber todas as informações da próxima Imersão em Londres.": "Fill in your details to receive all the information about the next Immersion in London.", "Nome completo *": "Full name *", "E-mail *": "Email *", "Telefone / WhatsApp *": "Mobile / WhatsApp *", "Quem indicou você?": "Who referred you?", "Indicação registrada pelo link que você recebeu.": "Referral recorded from the link you received.", "Não preencha este campo": "Do not fill in this field", "🔒 Ao entrar na lista, você aceita receber comunicações sobre a próxima Imersão Método EVO em Londres. Seus dados estão protegidos — veja nossa": "🔒 By joining the list, you agree to receive communications about the next Método EVO Immersion in London. Your data is protected — see our", "Salvando seus dados...": "Saving your details...", "Conhece alguém que também quer participar? Dá para cadastrar outra pessoa agora.": "Know someone else who'd like to take part? You can register another person now.", "Cadastrar outra pessoa": "Register another person", "Voltar para a página": "Back to the page"};
+  var EN_ATTR = {"placeholder|Buscar país": "Search country", "aria-label|Buscar país": "Search country", "title|Imersão Método EVO": "Método EVO Immersion", "title|Ativar/desativar som": "Turn sound on/off", "aria-label|Ativar ou desativar o som do vídeo": "Turn the video sound on or off", "alt|Evento IME": "IME event", "aria-label|Fechar": "Close", "placeholder|Seu nome completo": "Your full name", "placeholder|seu@email.com": "you@email.com", "placeholder|Buscar país ou código": "Search country or code", "aria-label|Buscar país ou código": "Search country or code", "aria-label|Países": "Countries", "placeholder|Nome de quem indicou": "Name of the person who referred you"};
   var TITLE = { pt: document.title, en: 'Waiting List | Método EVO Immersion London' };
   var STR = {
     optional:       { pt: '(opcional)', en: '(optional)' },
@@ -2090,11 +2108,13 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
     errEmail:       { pt: 'Por favor, informe um e-mail válido.', en: 'Please enter a valid email address.' },
     errTelPlus:     { pt: 'Digite o número completo começando com + e o código do país.', en: 'Enter the full number, starting with + and the country code.' },
     errTel:         { pt: 'Por favor, informe um telefone válido.', en: 'Please enter a valid phone number.' },
+    noCountryNat:   { pt: 'Nenhum país encontrado.', en: 'No country found.' },
     noCountry:      { pt: 'Nenhum país encontrado. Use "Outro país" e digite o código com +.', en: 'No country found. Use "Other country" and enter the code with +.' },
     ddiOther:       { pt: 'Outro', en: 'Other' },
     otherName:      { pt: 'Outro país (digite o código com +)', en: 'Other country (enter the code with +)' },
     phoneOther:     { pt: '+000 número completo', en: '+000 full number' },
     phoneGeneric:   { pt: 'Número de telefone', en: 'Phone number' },
+    natAria:        { pt: 'Nacionalidade selecionada: {c}. Clique para alterar.', en: 'Selected nationality: {c}. Click to change.' },
     ddiAria:        { pt: 'País selecionado: {c}. Clique para alterar.', en: 'Selected country: {c}. Click to change.' },
     okNewTitle:     { pt: 'Você está na lista!', en: "You're on the list!" },
     okNewText:      { pt: 'Obrigado por se cadastrar. Você será um dos primeiros a saber da próxima Imersão Método EVO em Londres, antes mesmo de qualquer divulgação.', en: 'Thank you for signing up. You will be one of the first to hear about the next Método EVO Immersion in London, before any public announcement.' },
@@ -2124,8 +2144,8 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
   }
 
   // Textos e atributos fixos do HTML (coletados uma vez, com o português original)
-  var DYN_SKIP = '#wl-success-title, #wl-success-text, .wl-word-full, #wl-indicou-optional, #ddi-btn-label';
-  var ATTR_SKIP = '#ddi-btn, #wl-telefone';
+  var DYN_SKIP = '#wl-success-title, #wl-success-text, .wl-word-full, #wl-indicou-optional, #ddi-btn-label, #nat-btn-label';
+  var ATTR_SKIP = '#ddi-btn, #wl-telefone, #nat-btn';
   var textRefs = [], attrRefs = [];
   (function collectI18n() {
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
@@ -2176,6 +2196,8 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
     // país selecionado + lista de países (ordem e nomes mudam com o idioma)
     selectCountry(selectedCountry, true);
     if (ddiIsOpen()) renderDdiList(ddiSearch.value);
+    selectNat(natSelected, true);
+    if (natIsOpen()) renderNatList(natSearch.value);
     // mensagens que já estão na tela
     ['nome', 'email', 'telefone'].forEach(function (k) { if (errState[k]) $('wl-erro-' + k).textContent = T(errState[k]); });
     if (errState.form) formError.textContent = T('formError');
@@ -2393,6 +2415,7 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
   }
 
   function openDdi() {
+    closeNat();
     ddiPanel.classList.add('is-open');
     ddiBtn.setAttribute('aria-expanded', 'true');
     ddiSearch.value = '';
@@ -2422,6 +2445,102 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
   });
   document.addEventListener('click', function (e) {
     if (ddiIsOpen() && !ddiPanel.contains(e.target) && !ddiBtn.contains(e.target)) closeDdi();
+  });
+
+
+  // ══════════════════════════════════════════
+  //  NACIONALIDADE (lista de países com busca) [ISO, nome PT, nome EN]
+  //  Brasil já vem selecionado; no topo: Brasil, Reino Unido e países de língua portuguesa.
+  // ══════════════════════════════════════════
+  var NAT = [["AF","Afeganistão","Afghanistan"],["AL","Albânia","Albania"],["DZ","Argélia","Algeria"],["AD","Andorra","Andorra"],["AO","Angola","Angola"],["AG","Antígua e Barbuda","Antigua and Barbuda"],["AR","Argentina","Argentina"],["AM","Armênia","Armenia"],["AU","Austrália","Australia"],["AT","Áustria","Austria"],["AZ","Azerbaijão","Azerbaijan"],["BS","Bahamas","Bahamas"],["BH","Barein","Bahrain"],["BD","Bangladesh","Bangladesh"],["BB","Barbados","Barbados"],["BY","Bielorrússia","Belarus"],["BE","Bélgica","Belgium"],["BZ","Belize","Belize"],["BJ","Benin","Benin"],["BT","Butão","Bhutan"],["BO","Bolívia","Bolivia"],["BA","Bósnia e Herzegovina","Bosnia and Herzegovina"],["BW","Botsuana","Botswana"],["BR","Brasil","Brazil"],["BN","Brunei","Brunei"],["BG","Bulgária","Bulgaria"],["BF","Burquina Faso","Burkina Faso"],["BI","Burundi","Burundi"],["CV","Cabo Verde","Cape Verde"],["KH","Camboja","Cambodia"],["CM","Camarões","Cameroon"],["CA","Canadá","Canada"],["CF","República Centro-Africana","Central African Republic"],["TD","Chade","Chad"],["CL","Chile","Chile"],["CN","China","China"],["CO","Colômbia","Colombia"],["KM","Comores","Comoros"],["CG","República do Congo","Republic of the Congo"],["CD","República Democrática do Congo","DR Congo"],["CR","Costa Rica","Costa Rica"],["CI","Costa do Marfim","Côte d'Ivoire"],["HR","Croácia","Croatia"],["CU","Cuba","Cuba"],["CY","Chipre","Cyprus"],["CZ","República Tcheca","Czech Republic"],["DK","Dinamarca","Denmark"],["DJ","Djibuti","Djibouti"],["DM","Dominica","Dominica"],["DO","República Dominicana","Dominican Republic"],["EC","Equador","Ecuador"],["EG","Egito","Egypt"],["SV","El Salvador","El Salvador"],["GQ","Guiné Equatorial","Equatorial Guinea"],["ER","Eritreia","Eritrea"],["EE","Estônia","Estonia"],["SZ","Essuatíni","Eswatini"],["ET","Etiópia","Ethiopia"],["FJ","Fiji","Fiji"],["FI","Finlândia","Finland"],["FR","França","France"],["GA","Gabão","Gabon"],["GM","Gâmbia","Gambia"],["GE","Geórgia","Georgia"],["DE","Alemanha","Germany"],["GH","Gana","Ghana"],["GR","Grécia","Greece"],["GD","Granada","Grenada"],["GT","Guatemala","Guatemala"],["GN","Guiné","Guinea"],["GW","Guiné-Bissau","Guinea-Bissau"],["GY","Guiana","Guyana"],["HT","Haiti","Haiti"],["HN","Honduras","Honduras"],["HU","Hungria","Hungary"],["IS","Islândia","Iceland"],["IN","Índia","India"],["ID","Indonésia","Indonesia"],["IR","Irã","Iran"],["IQ","Iraque","Iraq"],["IE","Irlanda","Ireland"],["IL","Israel","Israel"],["IT","Itália","Italy"],["JM","Jamaica","Jamaica"],["JP","Japão","Japan"],["JO","Jordânia","Jordan"],["KZ","Cazaquistão","Kazakhstan"],["KE","Quênia","Kenya"],["KI","Quiribati","Kiribati"],["KP","Coreia do Norte","North Korea"],["KR","Coreia do Sul","South Korea"],["KW","Kuwait","Kuwait"],["KG","Quirguistão","Kyrgyzstan"],["LA","Laos","Laos"],["LV","Letônia","Latvia"],["LB","Líbano","Lebanon"],["LS","Lesoto","Lesotho"],["LR","Libéria","Liberia"],["LY","Líbia","Libya"],["LI","Liechtenstein","Liechtenstein"],["LT","Lituânia","Lithuania"],["LU","Luxemburgo","Luxembourg"],["MG","Madagascar","Madagascar"],["MW","Malaui","Malawi"],["MY","Malásia","Malaysia"],["MV","Maldivas","Maldives"],["ML","Mali","Mali"],["MT","Malta","Malta"],["MH","Ilhas Marshall","Marshall Islands"],["MR","Mauritânia","Mauritania"],["MU","Maurício","Mauritius"],["MX","México","Mexico"],["FM","Micronésia","Micronesia"],["MD","Moldávia","Moldova"],["MC","Mônaco","Monaco"],["MN","Mongólia","Mongolia"],["ME","Montenegro","Montenegro"],["MA","Marrocos","Morocco"],["MZ","Moçambique","Mozambique"],["MM","Mianmar","Myanmar"],["NA","Namíbia","Namibia"],["NR","Nauru","Nauru"],["NP","Nepal","Nepal"],["NL","Países Baixos","Netherlands"],["NZ","Nova Zelândia","New Zealand"],["NI","Nicarágua","Nicaragua"],["NE","Níger","Niger"],["NG","Nigéria","Nigeria"],["MK","Macedônia do Norte","North Macedonia"],["NO","Noruega","Norway"],["OM","Omã","Oman"],["PK","Paquistão","Pakistan"],["PW","Palau","Palau"],["PA","Panamá","Panama"],["PG","Papua-Nova Guiné","Papua New Guinea"],["PY","Paraguai","Paraguay"],["PE","Peru","Peru"],["PH","Filipinas","Philippines"],["PL","Polônia","Poland"],["PT","Portugal","Portugal"],["QA","Catar","Qatar"],["RO","Romênia","Romania"],["RU","Rússia","Russia"],["RW","Ruanda","Rwanda"],["KN","São Cristóvão e Névis","St Kitts and Nevis"],["LC","Santa Lúcia","St Lucia"],["VC","São Vicente e Granadinas","St Vincent and the Grenadines"],["WS","Samoa","Samoa"],["SM","San Marino","San Marino"],["ST","São Tomé e Príncipe","São Tomé and Príncipe"],["SA","Arábia Saudita","Saudi Arabia"],["SN","Senegal","Senegal"],["RS","Sérvia","Serbia"],["SC","Seicheles","Seychelles"],["SL","Serra Leoa","Sierra Leone"],["SG","Singapura","Singapore"],["SK","Eslováquia","Slovakia"],["SI","Eslovênia","Slovenia"],["SB","Ilhas Salomão","Solomon Islands"],["SO","Somália","Somalia"],["ZA","África do Sul","South Africa"],["SS","Sudão do Sul","South Sudan"],["ES","Espanha","Spain"],["LK","Sri Lanka","Sri Lanka"],["SD","Sudão","Sudan"],["SR","Suriname","Suriname"],["SE","Suécia","Sweden"],["CH","Suíça","Switzerland"],["SY","Síria","Syria"],["TJ","Tadjiquistão","Tajikistan"],["TZ","Tanzânia","Tanzania"],["TH","Tailândia","Thailand"],["TL","Timor-Leste","Timor-Leste"],["TG","Togo","Togo"],["TO","Tonga","Tonga"],["TT","Trinidad e Tobago","Trinidad and Tobago"],["TN","Tunísia","Tunisia"],["TR","Turquia","Turkey"],["TM","Turcomenistão","Turkmenistan"],["TV","Tuvalu","Tuvalu"],["UG","Uganda","Uganda"],["UA","Ucrânia","Ukraine"],["AE","Emirados Árabes Unidos","United Arab Emirates"],["GB","Reino Unido","United Kingdom"],["US","Estados Unidos","United States"],["UY","Uruguai","Uruguay"],["UZ","Uzbequistão","Uzbekistan"],["VU","Vanuatu","Vanuatu"],["VA","Vaticano","Vatican City"],["VE","Venezuela","Venezuela"],["VN","Vietnã","Vietnam"],["YE","Iêmen","Yemen"],["ZM","Zâmbia","Zambia"],["ZW","Zimbábue","Zimbabwe"],["PS","Palestina","Palestine"],["TW","Taiwan","Taiwan"],["XK","Kosovo","Kosovo"]];
+  var NAT_TOP = ['BR', 'GB', 'PT', 'AO', 'MZ', 'CV', 'GW', 'ST', 'TL'];
+  var NAT_BY = {}; NAT.forEach(function (n) { NAT_BY[n[0]] = n; });
+  var natSelected = NAT_BY.BR;
+  var natBtn = $('nat-btn'), natLabel = $('nat-btn-label'), natFlagSlot = $('nat-btn-flag'), natPanel = $('nat-panel');
+  var natSearch = $('nat-search'), natList = $('nat-list');
+  var natActive = -1, natVisible = [];
+
+  function natName(n) { return LANG === 'en' ? n[2] : n[1]; }
+  function orderedNat() {
+    var top = NAT_TOP.map(function (c) { return NAT_BY[c]; });
+    var rest = NAT.filter(function (n) { return NAT_TOP.indexOf(n[0]) === -1; })
+      .sort(function (a, b) { return natName(a).localeCompare(natName(b), locale()); });
+    return top.concat(rest);
+  }
+  function renderNatList(filter) {
+    var f = norm(filter || '');
+    natVisible = orderedNat().filter(function (n) {
+      return !f || norm(n[1]).indexOf(f) !== -1 || norm(n[2]).indexOf(f) !== -1 || norm(n[0]) === f;
+    });
+    natList.innerHTML = '';
+    if (!natVisible.length) {
+      var li = document.createElement('li');
+      li.className = 'ddi-empty';
+      li.textContent = T('noCountryNat');
+      natList.appendChild(li);
+      natActive = -1;
+      return;
+    }
+    natVisible.forEach(function (n, i) {
+      var li = document.createElement('li');
+      li.className = 'ddi-item';
+      li.setAttribute('role', 'option');
+      li.setAttribute('data-i', i);
+      var main = document.createElement('div'); main.className = 'ddi-item-main';
+      var name = document.createElement('span'); name.textContent = natName(n);
+      main.appendChild(makeFlag(n, true)); main.appendChild(name);
+      li.appendChild(main);
+      natList.appendChild(li);
+    });
+    setNatActive(f ? 0 : Math.max(0, natVisible.indexOf(natSelected)));
+  }
+  function setNatActive(i) {
+    var items = natList.querySelectorAll('.ddi-item');
+    if (!items.length) return;
+    natActive = Math.max(0, Math.min(i, items.length - 1));
+    items.forEach(function (el, k) { el.classList.toggle('is-active', k === natActive); });
+    var el = items[natActive];
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+  }
+  function selectNat(n, keepFocus) {
+    natSelected = n;
+    natLabel.textContent = natName(n);
+    natFlagSlot.innerHTML = '';
+    natFlagSlot.appendChild(makeFlag(n, false));
+    natBtn.setAttribute('aria-label', T('natAria').replace('{c}', natName(n)));
+    closeNat();
+    if (!keepFocus) natBtn.focus();
+  }
+  function openNat() {
+    closeDdi();
+    natPanel.classList.add('is-open');
+    natBtn.setAttribute('aria-expanded', 'true');
+    natSearch.value = '';
+    renderNatList('');
+    setTimeout(function () {
+      natSearch.focus({ preventScroll: true });
+      if (natPanel.scrollIntoView) natPanel.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
+    }, 0);
+  }
+  function closeNat() {
+    natPanel.classList.remove('is-open');
+    natBtn.setAttribute('aria-expanded', 'false');
+  }
+  function natIsOpen() { return natPanel.classList.contains('is-open'); }
+
+  natBtn.addEventListener('click', function () { natIsOpen() ? closeNat() : openNat(); });
+  natSearch.addEventListener('input', function () { renderNatList(natSearch.value); });
+  natSearch.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setNatActive(natActive + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setNatActive(natActive - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (natVisible[natActive]) selectNat(natVisible[natActive]); }
+  });
+  natList.addEventListener('click', function (e) {
+    var li = e.target.closest ? e.target.closest('.ddi-item') : null;
+    if (li) selectNat(natVisible[parseInt(li.getAttribute('data-i'), 10)]);
+  });
+  document.addEventListener('click', function (e) {
+    if (natIsOpen() && !natPanel.contains(e.target) && !natBtn.contains(e.target)) closeNat();
   });
 
   // ══════════════════════════════════════════
@@ -2463,6 +2582,7 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
   function resetFormForNewPerson() {
     nomeEl.value = ''; emailEl.value = ''; telInput.value = ''; hpEl.value = '';
     indicouEl.value = indicouLocked ? refFromUrl : (lastIndicou || '');
+    selectNat(NAT_BY.BR, true);
     clearErrors();
     submitBtn.disabled = false;
   }
@@ -2500,7 +2620,7 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
 
   document.addEventListener('keydown', function (e) {
     if (!overlay.classList.contains('is-open')) return;
-    if (e.key === 'Escape') { if (ddiIsOpen()) closeDdi(); else closePopup(); return; }
+    if (e.key === 'Escape') { if (natIsOpen()) closeNat(); else if (ddiIsOpen()) closeDdi(); else closePopup(); return; }
     if (e.key === 'Tab') { // mantém o foco dentro do popup
       var f = box.querySelectorAll('button:not([disabled]), input:not([tabindex="-1"]), a[href]');
       var vis = Array.prototype.filter.call(f, function (el) { return el.offsetParent !== null; });
@@ -2554,6 +2674,7 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
       nome: nome,
       email: email,
       pais: selectedCountry[0] === '--' ? 'Outro' : selectedCountry[1],
+      nacionalidade: natSelected[1],
       ddi: selectedCountry[2],
       telefone: tel,
       indicou: indicouLocked ? refFromUrl : indicouEl.value.trim().slice(0, 80),
@@ -2721,6 +2842,7 @@ src="https://www.facebook.com/tr?id=807598316077408&ev=PageView&noscript=1"
 
   // Estado inicial do seletor de país
   selectCountry(COUNTRIES[0], true);
+  selectNat(NAT_BY.BR, true);
 
   // Idioma inicial: sempre português, a menos que o link traga ?lang=en
   if (/^en/i.test(params.get('lang') || '')) setLanguage('en', false);
